@@ -1,0 +1,424 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>EcoSort | Smart Waste Segregation</title>
+
+    <meta name="description"
+        content="EcoSort uses deep learning to classify waste materials and promote smarter recycling.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+
+    <header class="navbar">
+        <div class="nav-container">
+
+            <a href="#home" class="logo">
+                <span class="logo-icon">♻</span>
+                <span>EcoSort</span>
+            </a>
+
+            <nav class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#classifier">Classifier</a>
+                <a href="#categories">Categories</a>
+                <a href="#about">About</a>
+            </nav>
+
+            <a href="#classifier" class="nav-button">
+                Get Started
+            </a>
+
+        </div>
+    </header>
+
+
+    <!-- ================= HERO SECTION ================= -->
+
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <span class="hero-tag">
+                SMART WASTE MANAGEMENT
+            </span>
+
+            <h1>
+                A Cleaner Planet Starts With
+                <span>Smart Sorting.</span>
+            </h1>
+
+            <p>
+                Make waste segregation easier with EcoSort.
+                Upload an image or capture a photo and let our
+                deep learning model identify the waste material.
+            </p>
+
+            <a href="#classifier" class="primary-button">
+                Classify Your Waste →
+            </a>
+
+        </div>
+
+        <div class="hero-visual">
+            <div class="hero-circle">
+                <span>♻</span>
+            </div>
+            <div class="hero-small-text">
+                Reduce • Reuse • Recycle
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- ================= CLASSIFIER SECTION ================= -->
+
+    <section class="classifier-section" id="classifier">
+
+        <div class="section-heading">
+
+            <span class="section-tag">AI WASTE CLASSIFIER</span>
+
+            <h2>Identify Your Waste</h2>
+
+            <p>
+                Upload an image or capture a photo to classify your
+                waste material.
+            </p>
+
+        </div>
+
+
+        <div class="classifier-card">
+
+            <!-- IMAGE UPLOAD AREA -->
+
+            <div class="upload-area" id="uploadArea">
+
+                <div class="upload-icon">↑</div>
+
+                <h3>Upload your waste image</h3>
+
+                <p>
+                    Drag and drop an image here or browse files
+                </p>
+
+                <input
+                    type="file"
+                    id="imageInput"
+                    accept="image/jpeg,image/jpg,image/png"
+                    hidden
+                >
+
+                <button
+                    type="button"
+                    class="browse-button"
+                    id="browseBtn">
+                    Browse Image
+                </button>
+
+                <small>
+                    JPG, JPEG or PNG · Maximum 10 MB
+                </small>
+
+            </div>
+
+
+            <!-- IMAGE PREVIEW -->
+
+            <div
+                class="preview-container"
+                id="previewContainer"
+                style="display:none;">
+
+                <h3>Selected Image</h3>
+
+                <img
+                    id="previewImage"
+                    src=""
+                    alt="Selected waste image"
+                    style="display:none;">
+
+            </div>
+
+
+            <!-- WEBCAM -->
+
+            <div class="camera-container">
+
+                <video
+                    id="video"
+                    autoplay
+                    playsinline
+                    style="display:none;">
+                </video>
+
+                <canvas
+                    id="canvas"
+                    style="display:none;">
+                </canvas>
+
+                <div class="camera-buttons">
+
+                    <button
+                        type="button"
+                        id="openCameraBtn"
+                        class="secondary-button">
+                        📷 Open Webcam
+                    </button>
+
+                    <button
+                        type="button"
+                        id="captureBtn"
+                        class="capture-button"
+                        disabled>
+                        Capture Photo
+                    </button>
+
+                    <button
+                        type="button"
+                        id="closeCameraBtn"
+                        class="secondary-button"
+                        disabled>
+                        Close Webcam
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- STATUS MESSAGE -->
+
+            <div
+                id="statusMessage"
+                class="status-message"
+                role="status"
+                aria-live="polite"
+                style="display:none;">
+            </div>
+
+
+            <!-- ANALYZE BUTTON -->
+
+            <button
+                type="button"
+                id="analyzeBtn"
+                class="analyze-button">
+
+                Analyze Waste →
+
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= RESULT SECTION ================= -->
+
+    <section
+        class="result-section"
+        id="resultSection"
+        style="display:none;">
+
+        <div class="section-heading">
+
+            <span class="section-tag">CLASSIFICATION RESULT</span>
+
+            <h2>Your Waste Analysis</h2>
+
+            <p>
+                Here is the prediction generated by the
+                EcoSort classification model.
+            </p>
+
+        </div>
+
+
+        <div class="result-card">
+
+            <div class="result-icon">
+                ♻
+            </div>
+
+            <div class="result-details">
+
+                <span class="result-label">
+                    DETECTED CATEGORY
+                </span>
+
+                <h2 id="resultCategory">Plastic</h2>
+
+                <p>
+                    Confidence:
+                    <strong id="resultConfidence">0%</strong>
+                </p>
+
+                <div class="result-divider"></div>
+
+                <h3>Recommended Disposal</h3>
+
+                <p id="resultBin">
+                    Plastic Recycling Bin
+                </p>
+
+                <p id="resultDescription">
+                    Follow appropriate recycling guidelines.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= CATEGORIES SECTION ================= -->
+
+    <section class="categories-section" id="categories">
+
+        <div class="section-heading">
+
+            <span class="section-tag">WASTE CLASSIFICATION</span>
+
+            <h2>Six Waste Categories</h2>
+
+            <p>
+                EcoSort identifies six different types of waste
+                using a trained MobileNetV2 model.
+            </p>
+
+        </div>
+
+
+        <div class="category-grid">
+
+            <div class="category-card">
+                <div class="category-icon">📦</div>
+                <h3>Cardboard</h3>
+                <p>Boxes, packaging and cardboard materials.</p>
+            </div>
+
+            <div class="category-card">
+                <div class="category-icon">🍾</div>
+                <h3>Glass</h3>
+                <p>Glass bottles, jars and containers.</p>
+            </div>
+
+            <div class="category-card">
+                <div class="category-icon">🥫</div>
+                <h3>Metal</h3>
+                <p>Metal cans and recyclable metal objects.</p>
+            </div>
+
+            <div class="category-card">
+                <div class="category-icon">📄</div>
+                <h3>Paper</h3>
+                <p>Newspapers, sheets and paper products.</p>
+            </div>
+
+            <div class="category-card">
+                <div class="category-icon">🧴</div>
+                <h3>Plastic</h3>
+                <p>Plastic bottles and packaging materials.</p>
+            </div>
+
+            <div class="category-card">
+                <div class="category-icon">🗑️</div>
+                <h3>Trash</h3>
+                <p>Other general waste materials.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= ABOUT SECTION ================= -->
+
+    <section class="about-section" id="about">
+
+        <div class="about-content">
+
+            <span class="section-tag">ABOUT ECOSORT</span>
+
+            <h2>Technology for a Sustainable Future</h2>
+
+            <p>
+                EcoSort is an AI-based smart waste segregation
+                system developed to support efficient waste
+                identification and responsible disposal.
+            </p>
+
+            <p>
+                The system uses a Convolutional Neural Network
+                with MobileNetV2 transfer learning to classify
+                waste images into six categories.
+            </p>
+
+            <p>
+                By providing classification results and disposal
+                recommendations, EcoSort aims to encourage
+                better recycling practices and environmental awareness.
+            </p>
+
+        </div>
+
+        <div class="about-visual">
+            <div class="about-symbol">🌱</div>
+            <h3>Think Green. Sort Smart.</h3>
+        </div>
+
+    </section>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="footer">
+
+        <div class="footer-content">
+
+            <a href="#home" class="logo">
+                <span class="logo-icon">♻</span>
+                <span>EcoSort</span>
+            </a>
+
+            <p>
+                Smart Waste Segregation for a Cleaner Tomorrow.
+            </p>
+
+            <p class="copyright">
+                © 2026 EcoSort. All Rights Reserved.
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
+
