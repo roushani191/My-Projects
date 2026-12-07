@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Exam Stress Monitoring</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h2>Smart Exam Stress Monitoring</h2>
+        <p>Academic Stress Tracking Portal</p>
+    </div>
+
+    <form method="post" action="/register">
+        <label>Student Name</label>
+        <input type="text" name="name" required>
+
+        <label>Email Address</label>
+        <input type="email" name="email" required>
+
+        <label>Branch</label>
+        <input type="text" name="branch">
+
+        <label>Semester</label>
+        <input type="number" name="semester">
+
+        <button type="submit">Register Student</button>
+    </form>
+</div>
+
+</body>
+</html>
