@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Stress Assessment</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h2>Exam Stress Assessment</h2>
+        <p>Rate each factor from 1 (Low) to 5 (High)</p>
+    </div>
+
+    <form method="post">
+        <label>Sleep Disturbance</label>
+        <input type="number" name="q1" min="1" max="5" required>
+
+        <label>Fear of Examination</label>
+        <input type="number" name="q2" min="1" max="5" required>
+
+        <label>Preparation Level</label>
+        <input type="number" name="q3" min="1" max="5" required>
+
+        <label>Time Management Pressure</label>
+        <input type="number" name="q4" min="1" max="5" required>
+
+        <label>Anxiety Level</label>
+        <input type="number" name="q5" min="1" max="5" required>
+
+        <button type="submit">Evaluate Stress</button>
+    </form>
+
+    {% if level %}
+    <div class="result">
+        <strong>Stress Level:</strong> {{ level }} <br>
+        <strong>Suggestion:</strong> {{ suggestion }}
+    </div>
+    {% endif %}
+</div>
+
+</body>
+</html>

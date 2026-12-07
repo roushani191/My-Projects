@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Predict Accident Risk</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="predict-body">
+
+<!-- NAVBAR -->
+<div class="navbar">
+     Traffic Accident Risk Prediction
+    <a href="/" class="nav-link">Home</a>
+</div>
+
+<!-- MAIN CONTAINER -->
+<div class="predict-container">
+
+    <div class="glass-card">
+
+        <h2> Accident Risk Prediction</h2>
+        <p class="subtitle">
+            Enter traffic and weather details to predict accident risk level
+        </p>
+
+        <form method="POST" action="/predict">
+
+            <!-- SECTION 1 -->
+            <h3 class="section-title"> Time & Day</h3>
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Time of Day (Hour)</label>
+                    <input type="number" name="hour" min="0" max="23" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Day Type</label>
+                    <select name="daytype" required>
+                        <option value="0">Weekday</option>
+                        <option value="1">Weekend</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- SECTION 2 -->
+            <h3 class="section-title"> Weather Conditions</h3>
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Temperature (°F)</label>
+                    <input type="number" name="temperature" step="0.1" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Humidity (%)</label>
+                    <input type="number" name="humidity" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Visibility (miles)</label>
+                    <input type="number" name="visibility" step="0.1" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Wind Speed (mph)</label>
+                    <input type="number" name="wind_speed" step="0.1" required>
+                </div>
+            </div>
+
+            <!-- SECTION 3 -->
+            <h3 class="section-title"> Road & Traffic</h3>
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Distance Impact (miles)</label>
+                    <input type="number" name="distance" step="0.01" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Traffic Signal</label>
+                    <select name="traffic_signal" required>
+                        <option value="1">Present</option>
+                        <option value="0">Not Present</option>
+                    </select>
+                </div>
+            </div>
+
+            <button type="submit" class="predict-btn">
+                 Predict Risk
+            </button>
+        </form>
+{% if prediction %}
+<div class="result-box 
+    {% if 'LOW' in prediction %}low-risk{% endif %}
+    {% if 'MEDIUM' in prediction %}medium-risk{% endif %}
+    {% if 'HIGH' in prediction %}high-risk{% endif %}
+">
+    <h3>Predicted Risk Level</h3>
+    <p class="risk-text">{{ prediction }}</p>
+</div>
+{% endif %}
+{% if summary %}
+<div class="summary-box">
+    <h3> Input Summary</h3>
+    <ul>
+        {% for key, value in summary.items() %}
+        <li><strong>{{ key }}:</strong> {{ value }}</li>
+        {% endfor %}
+    </ul>
+</div>
+{% endif %}
+
+{% if prediction %}
+<div class="suggestion-box">
+    <h3> Safety Suggestions</h3>
+
+    {% if 'LOW' in prediction %}
+    <p> Driving conditions are safe. Maintain speed limits and stay alert.</p>
+
+    {% elif 'MEDIUM' in prediction %}
+    <p> Drive carefully. Reduce speed and maintain safe distance.</p>
+
+    {% elif 'HIGH' in prediction %}
+    <p> High accident risk detected. Avoid travel if possible. Drive very slowly and stay extra alert.</p>
+    {% endif %}
+</div>
+{% endif %}
+
+
+    </div>
+</div>
+
+<footer>
+     Traffic Accident Risk Prediction | CSE (AI)
+</footer>
+
+</body>
+</html>
